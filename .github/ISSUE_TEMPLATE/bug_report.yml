@@ -1,0 +1,51 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [Troubleshooting](https://github.com/davdwsl/blender-volume-modeler/blob/main/docs/troubleshooting.md) first – some things (open meshes, flat text …) are expected behavior.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add a sphere and a cube, select both, Shift A › Volume Builder
+        2. Set the cube to Subtract with Smooth Radius 0.3
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Volume Modeler version
+      placeholder: "1.0.0 (Preferences › Get Extensions)"
+    validations:
+      required: true
+  - type: input
+    id: blender
+    attributes:
+      label: Blender version
+      placeholder: "5.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Windows, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: .blend file, screenshots, console output
+      description: A small .blend file that shows the problem helps the most (drag it in as a .zip). Errors appear in the system console (Window › Toggle System Console on Windows; start Blender from a terminal on macOS/Linux).

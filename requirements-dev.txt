@@ -1,0 +1,5 @@
+# Development tools. Needs Python 3.11 (the version Blender 5.0 ships).
+bpy==5.0.*     # Blender as a Python module, to run the tests headless
+pytest
+ruff
+pillow         # only for tools/render_docs_images.py

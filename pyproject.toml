@@ -1,0 +1,15 @@
+# Tooling config only - the add-on itself is configured in volume_builder/blender_manifest.toml.
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"  # Blender 5.0 ships Python 3.11
+
+[tool.ruff.format]
+exclude = ["*.md"]  # keep hand-aligned code examples in the docs as written
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

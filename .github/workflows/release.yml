@@ -1,0 +1,41 @@
+name: Release
+
+# Push a tag like v1.2.0 to build the extension and publish a GitHub release with the zip.
+# The tag must match the version in volume_builder/blender_manifest.toml.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check the tag matches the manifest version
+        run: |
+          manifest=$(python -c "import tomllib; print(tomllib.load(open('volume_builder/blender_manifest.toml','rb'))['version'])")
+          if [ "v$manifest" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match manifest version $manifest"; exit 1
+          fi
+      - name: System libraries for bpy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgl1 libegl1 libx11-6 libxi6 libxrender1 libxfixes3 libxext6 \
+            libxxf86vm1 libxkbcommon0 libsm6 libice6 libxt6
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+      - run: python tools/build_extension.py
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(python tools/changelog_section.py "${GITHUB_REF_NAME#v}")
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Volume Modeler ${GITHUB_REF_NAME}" --notes "$notes"
